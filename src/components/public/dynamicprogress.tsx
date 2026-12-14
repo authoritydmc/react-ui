@@ -15,7 +15,7 @@ const DynamicStartProgress: React.FC = () => {
   };
 
   useEffect(() => {
-    let intervalId: any;
+    let intervalId: ReturnType<typeof setInterval> | undefined;
 
     if (startTime !== null) {
       intervalId = setInterval(() => {
@@ -27,7 +27,7 @@ const DynamicStartProgress: React.FC = () => {
     return () => {
       clearInterval(intervalId);
     };
-  }, [startTime]);
+  }, [startTime, stepDuration]);
 
   const getRandomTitle = () => {
     const titles = [

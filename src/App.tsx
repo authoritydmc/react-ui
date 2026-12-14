@@ -12,7 +12,7 @@ const App: React.FC = () => {
   const stepDuration = totalDuration / steps;
 
   useEffect(() => {
-    let intervalId: any;
+    let intervalId: ReturnType<typeof setInterval> | undefined;
 
     const incrementProgress = () => {
       setProgress((prevProgress) => (prevProgress + 1) % 100);
@@ -27,7 +27,7 @@ const App: React.FC = () => {
     return () => {
       clearInterval(intervalId);
     };
-  }, []);
+  }, [stepDuration]);
 
   const getRandomTitle = () => {
     const titles = [
